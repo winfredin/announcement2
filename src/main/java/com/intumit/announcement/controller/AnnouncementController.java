@@ -19,7 +19,7 @@ import java.util.List;
 import java.util.UUID;
 
 @Controller
-@RequestMapping("/announcement")
+@RequestMapping
 public class AnnouncementController {
 
     private static final int PAGE_SIZE = 10;
@@ -75,7 +75,7 @@ public class AnnouncementController {
 
         handleFileUpload(file, announcement, request);
         announcementService.save(announcement);
-        return "redirect:/announcement/list";
+        return "redirect:/list";
     }
 
     // -----------------------------------------------------------------------
@@ -107,7 +107,7 @@ public class AnnouncementController {
         }
 
         announcementService.update(announcement);
-        return "redirect:/announcement/list";
+        return "redirect:/list";
     }
 
     // -----------------------------------------------------------------------
@@ -117,7 +117,7 @@ public class AnnouncementController {
     @PostMapping("/delete/{id}")
     public String delete(@PathVariable Long id) {
         announcementService.delete(id);
-        return "redirect:/announcement/list";
+        return "redirect:/list";
     }
 
     // -----------------------------------------------------------------------
@@ -157,7 +157,7 @@ public class AnnouncementController {
 
     @GetMapping("/")
     public String root() {
-        return "redirect:/announcement/list";
+        return "redirect:/list";
     }
 
     // -----------------------------------------------------------------------
