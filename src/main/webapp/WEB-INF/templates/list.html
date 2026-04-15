@@ -101,14 +101,15 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
 <script src="https://cdn.datatables.net/2.1.8/js/dataTables.bootstrap5.min.js"></script>
-<script>
-    $('#announcementTable').DataTable({
-        language: { url: 'https://cdn.datatables.net/plug-ins/2.1.8/i18n/zh-HANT.json' },
-        pageLength: 10,
-        lengthMenu: [5, 10, 25, 50],
-        order: [[1, 'desc']],
-        columnDefs: [{ orderable: false, targets: 4 }],
-        responsive: true
+<script th:inline="none">
+    $(document).ready(function() {
+        $('#announcementTable').DataTable({
+            language: { url: 'https://cdn.datatables.net/plug-ins/2.1.8/i18n/zh-HANT.json' },
+            pageLength: 10,
+            lengthMenu: [5, 10, 25, 50],
+            order: [[1, 'desc']],
+            columnDefs: [{ orderable: false, targets: 4 }]
+        });
     });
 </script>
 </body>
