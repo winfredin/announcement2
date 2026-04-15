@@ -18,6 +18,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.UUID;
 
+
 @Controller
 @RequestMapping
 public class AnnouncementController {
@@ -131,15 +132,21 @@ public class AnnouncementController {
         Announcement announcement = announcementService.findById(id);
         if (announcement == null || announcement.getFileName() == null) return;
 
-        String filePath = request.getServletContext().getRealPath("/uploads/")
-                + announcement.getFileName();
+        String filePath = request.getServletContext().getRealPath("/")
+                + announcement.getFilePath();
         File file = new File(filePath);
         if (!file.exists()) return;
 
-        response.setContentType("application/octet-stream");
+        String mimeType = request.getServletContext().getMimeType(file.getName());
+        if (mimeType == null) mimeType = "application/octet-stream";
+
+        String disposition = mimeType.startsWith("image/") || mimeType.equals("application/pdf")
+                ? "inline" : "attachment";
+
+        response.setContentType(mimeType);
         response.setHeader("Content-Disposition",
-                "attachment; filename=\"" + announcement.getFileName() + "\"");
-        response.setContentLengthLong(file.length());
+                disposition + "; filename=\"" + announcement.getFileName() + "\"");
+        response.setContentLength((int) file.length());
 
         try (java.io.FileInputStream fis = new java.io.FileInputStream(file);
              java.io.OutputStream os = response.getOutputStream()) {
